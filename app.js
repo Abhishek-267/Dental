@@ -33,17 +33,21 @@ function syncDoctorAvailabilityToUI() {
   const banner = document.getElementById('doctor-availability-banner');
   const timingText = document.getElementById('timing-text');
   const timingHeader = document.getElementById('clinic-timing-header');
+  const timingDot = document.getElementById('timing-dot');
 
   if (timingText) {
     if (info.status === 'unavailable') {
-      timingText.innerHTML = `<strong style="color: #ef4444;"><i class="fa-solid fa-circle-xmark"></i> Dr. Prabhat is Not Available Today</strong>`;
-      if (timingHeader) timingHeader.style.borderColor = '#fca5a5';
+      timingText.innerHTML = `<strong style="color: #dc2626;"><i class="fa-solid fa-circle-xmark"></i> Dr. Prabhat is Not Available Today</strong>`;
+      if (timingHeader) { timingHeader.style.borderColor = '#fca5a5'; timingHeader.style.background = '#fef2f2'; }
+      if (timingDot) { timingDot.style.background = '#dc2626'; timingDot.style.boxShadow = '0 0 0 3px rgb(220 38 38 / 18%)'; }
     } else if (info.status === 'custom') {
-      timingText.innerHTML = `<strong style="color: #f59e0b;"><i class="fa-solid fa-clock"></i> Today's Doctor Timing: ${escapeHtml(info.specificTime)}</strong>`;
-      if (timingHeader) timingHeader.style.borderColor = '#fde68a';
+      timingText.innerHTML = `<strong style="color: #b45309;"><i class="fa-solid fa-clock"></i> Today's Timing: ${escapeHtml(info.specificTime)}</strong>`;
+      if (timingHeader) { timingHeader.style.borderColor = '#fde68a'; timingHeader.style.background = '#fffbeb'; }
+      if (timingDot) { timingDot.style.background = '#d97706'; timingDot.style.boxShadow = '0 0 0 3px rgb(217 119 6 / 18%)'; }
     } else {
-      timingText.innerHTML = `<span>Open Mon – Sat: 10:00 AM – 3:00 PM | 6:00 PM – 9:00 PM</span>`;
-      if (timingHeader) timingHeader.style.borderColor = 'var(--border-subtle)';
+      timingText.innerHTML = `<span><strong>Doctor Available</strong> · Mon–Sat: 10 AM–3 PM | 6–9 PM</span>`;
+      if (timingHeader) { timingHeader.style.borderColor = '#a7f3d0'; timingHeader.style.background = '#ecfdf5'; }
+      if (timingDot) { timingDot.style.background = '#16a34a'; timingDot.style.boxShadow = '0 0 0 3px rgb(22 163 74 / 18%)'; }
     }
   }
 

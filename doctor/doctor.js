@@ -401,50 +401,51 @@ document.addEventListener('DOMContentLoaded', () => {
 // ==========================================================================
 function initDoctorGSAP() {
   if (typeof gsap === 'undefined') return;
+  if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 
-  // 1. Navigation header entrance
+  // 1. Navigation header entrance (never hide critical UI with opacity: 0 on mobile)
   gsap.from('.doc-nav', {
-    y: -20,
-    opacity: 0,
-    duration: 0.6,
-    ease: 'power3.out'
+    y: -14,
+    duration: 0.45,
+    ease: 'power3.out',
+    clearProps: 'transform'
   });
 
   // 2. Live availability control panel
   gsap.from('.availability-panel', {
-    y: 24,
-    opacity: 0,
-    duration: 0.7,
-    delay: 0.1,
-    ease: 'power2.out'
+    y: 16,
+    duration: 0.5,
+    delay: 0.05,
+    ease: 'power2.out',
+    clearProps: 'transform'
   });
 
-  // 3. Status options cards stagger
+  // 3. Status options cards stagger (keep opacity: 1 so buttons always remain visible on phones)
   gsap.from('.status-choice-card', {
-    y: 16,
-    opacity: 0,
-    duration: 0.5,
-    stagger: 0.08,
-    delay: 0.25,
-    ease: 'power2.out'
+    y: 12,
+    duration: 0.4,
+    stagger: 0.06,
+    delay: 0.12,
+    ease: 'power2.out',
+    clearProps: 'transform'
   });
 
   // 4. Metric summary cards stagger
   gsap.from('.stat-card', {
-    y: 20,
-    opacity: 0,
-    duration: 0.5,
-    stagger: 0.08,
-    delay: 0.4,
-    ease: 'power2.out'
+    y: 14,
+    duration: 0.4,
+    stagger: 0.06,
+    delay: 0.2,
+    ease: 'power2.out',
+    clearProps: 'transform'
   });
 
   // 5. Patient queue management panel
   gsap.from('.panel-card:not(.availability-panel)', {
-    y: 28,
-    opacity: 0,
-    duration: 0.7,
-    delay: 0.55,
-    ease: 'power2.out'
+    y: 18,
+    duration: 0.5,
+    delay: 0.25,
+    ease: 'power2.out',
+    clearProps: 'transform'
   });
 }

@@ -675,6 +675,58 @@ body {
   }
 }
 
+@media (max-width: 640px) {
+  .doc-container {
+    padding: 0 14px;
+  }
+  .main-content {
+    padding: 20px 14px 48px;
+  }
+  .nav-flex {
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+  .brand-name {
+    flex-wrap: wrap;
+    font-size: 1.02rem;
+  }
+  .nav-links,
+  .nav-links .doc-btn {
+    width: 100%;
+  }
+  .panel-card {
+    padding: 18px 16px;
+    margin-bottom: 18px;
+  }
+  .panel-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+  }
+  .status-choice-card {
+    padding: 16px;
+  }
+  .table-controls {
+    width: 100%;
+    flex-wrap: wrap;
+  }
+  .search-wrap {
+    width: 100%;
+  }
+  .stats-row {
+    gap: 12px;
+  }
+  .stat-card {
+    padding: 14px;
+  }
+  .modal-actions {
+    flex-direction: column;
+  }
+  .modal-actions .doc-btn {
+    width: 100%;
+  }
+}
+
 /* Printable Clinic Standee QR Code Card */
 .qr-modal-card {
   max-width: 580px;
