@@ -1,0 +1,584 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>The Dental Centre | Dr. Prabhat Chandra, BDS, FICD (Patna)</title>
+  <meta name="description" content="Personal dental practice of Dr. Prabhat Chandra, BDS, FICD with 29 years of clinical experience in Raja Bazar, Patna. Comprehensive, gentle oral healthcare and interactive 3D tooth anatomy explorer.">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Navigation -->
+  <header class="navbar">
+    <div class="container nav-wrap">
+      <a href="#" class="brand-group">
+        <img src="clinic-logo.jpg" alt="The Dental Centre" class="brand-avatar">
+        <div>
+          <div class="brand-title">
+            The Dental Centre
+            <span class="brand-estd">Estd. 1997</span>
+          </div>
+          <div class="brand-sub">Dr. Prabhat Chandra, BDS, FICD · Raja Bazar, Patna</div>
+        </div>
+      </a>
+
+      <div class="nav-actions">
+        <div class="clinic-timing-header" id="clinic-timing-header">
+          <span class="timing-dot" id="timing-dot"></span>
+          <span id="timing-text">Mon – Sat: 10:00 AM – 3:00 PM &middot; 6:00 PM – 9:00 PM</span>
+        </div>
+        <a href="#services" class="nav-link">Treatments</a>
+        <a href="#3d-studio" class="nav-link">3D Explorer</a>
+        <a href="#clinic-photos" class="nav-link">Clinic</a>
+        <a href="#about" class="nav-link">About</a>
+        <a href="#book-slot" class="btn-primary btn-sm">Book Consultation (₹100)</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <main>
+    <section class="hero-section" id="doctor">
+      <div class="container hero-grid">
+        
+        <!-- Doctor Live Availability Notice -->
+        <div id="doctor-availability-banner" class="availability-status-banner" style="display: none; grid-column: 1 / -1; margin-bottom: 24px;"></div>
+
+        <!-- Hero Content -->
+        <div class="hero-text-block">
+          <h1 class="hero-h1">
+            Gentle, experienced dental care in Patna.
+          </h1>
+          <p class="hero-para">
+            Founded in 1997 by Dr. Prabhat Chandra, The Dental Centre delivers honest diagnosis, careful chairside treatment, and transparent pricing in Raja Bazar.
+          </p>
+
+          <!-- Key Practice Indicators -->
+          <div class="stats-card-group">
+            <div class="stat-cell">
+              <div class="stat-val">29+</div>
+              <div class="stat-lbl">Years of Practice</div>
+            </div>
+            <div class="stat-cell">
+              <div class="stat-val">₹100</div>
+              <div class="stat-lbl">Consultation Fee</div>
+            </div>
+            <div class="stat-cell">
+              <div class="stat-val">4.3★</div>
+              <div class="stat-lbl">Patient Rating</div>
+            </div>
+            <div class="stat-cell">
+              <div class="stat-val">BDS, FICD</div>
+              <div class="stat-lbl">Fellowship Surgeon</div>
+            </div>
+          </div>
+
+          <div class="hero-cta-group">
+            <a href="#book-slot" class="btn-primary">Book Consultation</a>
+            <a href="#3d-studio" class="btn-secondary">Explore 3D Anatomy</a>
+          </div>
+        </div>
+
+        <!-- Doctor Profile Card -->
+        <div class="doc-card-container">
+          <div class="doc-card-inner-img">
+            <img src="doctor-profile.jpg" alt="Dr. Prabhat Chandra, Dental Surgeon">
+            <div class="fee-badge">
+              ₹100 Consultation
+            </div>
+          </div>
+          <div class="doc-card-meta">
+            <div class="meta-box">
+              <span>Qualifications</span>
+              <strong>BDS, Fellowship ICD</strong>
+            </div>
+            <div class="meta-box">
+              <span>Specialty</span>
+              <strong>Dental Surgeon</strong>
+            </div>
+            <div class="meta-box">
+              <span>Affiliation</span>
+              <strong>Indian Dental Association</strong>
+            </div>
+            <div class="meta-box">
+              <span>Languages</span>
+              <strong>Hindi, English</strong>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- 3D Tooth Anatomy Studio -->
+    <section class="threed-section" id="3d-studio">
+      <div class="container">
+        <div class="section-intro">
+          <h2 class="section-heading">Interactive Dental Anatomy Explorer</h2>
+          <p class="section-desc">
+            Explore a 3D molar anatomy model to understand the structure of teeth, root channels, and how common issues like cavities and nerve infections are addressed.
+          </p>
+        </div>
+
+        <div class="threed-studio-box">
+          <!-- 3D Canvas -->
+          <div class="canvas-holder" id="dental-canvas-container">
+            <div class="canvas-toolbar">
+              <div class="canvas-status">
+                <i class="fa-solid fa-arrows-spin"></i> Drag to rotate 360°
+              </div>
+              <button type="button" class="btn-reset-cam" onclick="resetToothCamera()">
+                <i class="fa-solid fa-arrow-rotate-left"></i> Reset View
+              </button>
+            </div>
+          </div>
+
+          <!-- 3D Controller Panel -->
+          <div class="threed-side-console">
+            <div>
+              <div class="console-tag">Anatomy Viewer</div>
+              <h3 class="console-title" id="console-layer-title">Complete Tooth Anatomy</h3>
+              <p class="console-body" id="console-layer-desc">
+                Anatomical human molar showing enamel crown, dentin layer, internal pulp cavity with nerves, and dual root anchors.
+              </p>
+
+              <div class="anatomy-selector-list">
+                <button type="button" class="anatomy-btn active" data-layer="all" onclick="highlightLayer('all')">
+                  <span><span class="color-dot dot-enamel"></span> Complete Anatomy</span>
+                </button>
+                <button type="button" class="anatomy-btn" data-layer="enamel" onclick="highlightLayer('enamel')">
+                  <span><span class="color-dot dot-enamel"></span> Enamel Crown</span>
+                </button>
+                <button type="button" class="anatomy-btn" data-layer="dentin" onclick="highlightLayer('dentin')">
+                  <span><span class="color-dot dot-dentin"></span> Dentin Layer</span>
+                </button>
+                <button type="button" class="anatomy-btn" data-layer="pulp" onclick="highlightLayer('pulp')">
+                  <span><span class="color-dot dot-pulp"></span> Dental Pulp &amp; Nerves</span>
+                </button>
+                <button type="button" class="anatomy-btn" data-layer="roots" onclick="highlightLayer('roots')">
+                  <span><span class="color-dot dot-root"></span> Dual Root Anchors</span>
+                </button>
+              </div>
+            </div>
+
+            <div>
+              <a href="#book-slot" class="btn-primary" style="width: 100%; justify-content: center;">
+                Book Consultation with Dr. Prabhat
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Qualifications & Practice Statement -->
+    <section class="details-section" id="about">
+      <div class="container">
+        <div class="two-col-grid">
+          <!-- Credentials -->
+          <div class="paper-card" id="credentials">
+            <h3 class="paper-title">
+              <i class="fa-solid fa-graduation-cap"></i>
+              Education &amp; Credentials
+            </h3>
+            <div class="edu-timeline">
+              <div class="edu-node">
+                <div class="edu-year">1997</div>
+                <div class="edu-degree">Bachelor of Dental Surgery (BDS)</div>
+                <div class="edu-place">Buddha Institute of Dental Sciences &amp; Hospital, Patna</div>
+              </div>
+              <div class="edu-node">
+                <div class="edu-year">2009</div>
+                <div class="edu-degree">Fellow of the International College of Dentists (FICD)</div>
+                <div class="edu-place">International College of Dentists</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Practice Statement -->
+          <div class="paper-card">
+            <h3 class="paper-title">
+              <i class="fa-solid fa-hand-holding-heart"></i>
+              Clinical Philosophy
+            </h3>
+            <blockquote class="quote-box">
+              &ldquo;Dental care should be patient and courteous. We listen carefully and recommend what is clinically sound.&rdquo;
+            </blockquote>
+            <div class="membership-pill">
+              <i class="fa-solid fa-award"></i>
+              <div>
+                <div class="member-label">Professional Membership</div>
+                <div class="member-title">Indian Dental Association (IDA)</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Clinic Facility Tour -->
+    <section class="clinic-gallery-section" id="clinic-photos">
+      <div class="container">
+        <div class="section-intro">
+          <h2 class="section-heading">Inside the Clinic</h2>
+          <p class="section-desc">
+            A quiet, hygienic clinical environment equipped with computerized diagnosis, hydraulic operatory chairs, and modern sterilization protocols.
+          </p>
+        </div>
+
+        <div class="gallery-grid">
+          <div class="gallery-card">
+            <div class="gallery-img-wrap">
+              <img src="clinic-consultation-room.jpg" alt="Doctor Consultation Room and Dental Operatory Desk">
+            </div>
+            <div class="gallery-card-body">
+              <h3>Consultation &amp; Operatory</h3>
+              <p>Dr. Prabhat Chandra&rsquo;s consultation area and primary dental operatory chair.</p>
+            </div>
+          </div>
+
+          <div class="gallery-card">
+            <div class="gallery-img-wrap">
+              <img src="clinic-operatory-chair.jpg" alt="Operatory Unit with Digital Imaging">
+            </div>
+            <div class="gallery-card-body">
+              <h3>Digital Imaging &amp; Procedure Unit</h3>
+              <p>Modern operatory chair equipped with high-intensity lighting and computerized RVG X-ray viewer.</p>
+            </div>
+          </div>
+
+          <div class="gallery-card">
+            <div class="gallery-img-wrap">
+              <img src="clinic-waiting-area.jpg" alt="Patient Reception and Waiting Area">
+            </div>
+            <div class="gallery-card-body">
+              <h3>Patient Reception &amp; Lounge</h3>
+              <p>Clean, comfortable seating area for visiting patients and family members.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Treatments & Procedures -->
+    <section class="treatments-section" id="services">
+      <div class="container">
+        <div class="section-intro">
+          <h2 class="section-heading">Treatments &amp; Procedures</h2>
+          <p class="section-desc">Select any procedure below to review clinical details, duration, and care guidelines.</p>
+        </div>
+
+        <div class="service-cards-grid">
+          <button type="button" class="service-item-card" onclick="openTreatmentModal('rct')">
+            <div class="service-icon-box"><i class="fa-solid fa-tooth"></i></div>
+            <div class="service-title-text">Root Canal Treatment (RCT)</div>
+            <span class="service-view-pill">View Details</span>
+          </button>
+          <button type="button" class="service-item-card" onclick="openTreatmentModal('whitening')">
+            <div class="service-icon-box"><i class="fa-solid fa-wand-magic-sparkles"></i></div>
+            <div class="service-title-text">Teeth Whitening</div>
+            <span class="service-view-pill">View Details</span>
+          </button>
+          <button type="button" class="service-item-card" onclick="openTreatmentModal('cleaning')">
+            <div class="service-icon-box"><i class="fa-solid fa-hand-holding-medical"></i></div>
+            <div class="service-title-text">Teeth Cleaning &amp; Scaling</div>
+            <span class="service-view-pill">View Details</span>
+          </button>
+          <button type="button" class="service-item-card" onclick="openTreatmentModal('fillings')">
+            <div class="service-icon-box"><i class="fa-solid fa-fill-drip"></i></div>
+            <div class="service-title-text">Composite Dental Fillings</div>
+            <span class="service-view-pill">View Details</span>
+          </button>
+          <button type="button" class="service-item-card" onclick="openTreatmentModal('cavities')">
+            <div class="service-icon-box"><i class="fa-solid fa-shield-halved"></i></div>
+            <div class="service-title-text">Treatment of Dental Cavities</div>
+            <span class="service-view-pill">View Details</span>
+          </button>
+          <button type="button" class="service-item-card" onclick="openTreatmentModal('extraction')">
+            <div class="service-icon-box"><i class="fa-solid fa-kit-medical"></i></div>
+            <div class="service-title-text">Tooth Extraction</div>
+            <span class="service-view-pill">View Details</span>
+          </button>
+          <button type="button" class="service-item-card" onclick="openTreatmentModal('wisdom')">
+            <div class="service-icon-box"><i class="fa-solid fa-bone"></i></div>
+            <div class="service-title-text">Wisdom Tooth Management</div>
+            <span class="service-view-pill">View Details</span>
+          </button>
+          <button type="button" class="service-item-card" onclick="openTreatmentModal('gums')">
+            <div class="service-icon-box"><i class="fa-solid fa-droplet"></i></div>
+            <div class="service-title-text">Bleeding Gums &amp; Periodontics</div>
+            <span class="service-view-pill">View Details</span>
+          </button>
+          <button type="button" class="service-item-card" onclick="openTreatmentModal('sensitive')">
+            <div class="service-icon-box"><i class="fa-solid fa-circle-exclamation"></i></div>
+            <div class="service-title-text">Sensitive Teeth Therapy</div>
+            <span class="service-view-pill">View Details</span>
+          </button>
+          <button type="button" class="service-item-card" onclick="openTreatmentModal('toothache')">
+            <div class="service-icon-box"><i class="fa-solid fa-heart-pulse"></i></div>
+            <div class="service-title-text">Emergency Toothache Relief</div>
+            <span class="service-view-pill">View Details</span>
+          </button>
+          <button type="button" class="service-item-card" onclick="openTreatmentModal('broken')">
+            <div class="service-icon-box"><i class="fa-solid fa-puzzle-piece"></i></div>
+            <div class="service-title-text">Chipped &amp; Broken Tooth Repair</div>
+            <span class="service-view-pill">View Details</span>
+          </button>
+          <button type="button" class="service-item-card" onclick="openTreatmentModal('stained')">
+            <div class="service-icon-box"><i class="fa-solid fa-sparkles"></i></div>
+            <div class="service-title-text">Stained Teeth Correction</div>
+            <span class="service-view-pill">View Details</span>
+          </button>
+          <button type="button" class="service-item-card" onclick="openTreatmentModal('breath')">
+            <div class="service-icon-box"><i class="fa-solid fa-lungs"></i></div>
+            <div class="service-title-text">Halitosis &amp; Bad Breath Care</div>
+            <span class="service-view-pill">View Details</span>
+          </button>
+          <button type="button" class="service-item-card" onclick="openTreatmentModal('hygiene')">
+            <div class="service-icon-box"><i class="fa-solid fa-circle-check"></i></div>
+            <div class="service-title-text">Preventive Hygiene &amp; Care</div>
+            <span class="service-view-pill">View Details</span>
+          </button>
+          <button type="button" class="service-item-card" onclick="openTreatmentModal('teething')">
+            <div class="service-icon-box"><i class="fa-solid fa-child"></i></div>
+            <div class="service-title-text">Pediatric &amp; Teething Care</div>
+            <span class="service-view-pill">View Details</span>
+          </button>
+          <button type="button" class="service-item-card" onclick="openTreatmentModal('thrush')">
+            <div class="service-icon-box"><i class="fa-solid fa-virus"></i></div>
+            <div class="service-title-text">Oral Thrush &amp; Mucosal Care</div>
+            <span class="service-view-pill">View Details</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Appointment Booking Section -->
+    <section class="booking-section" id="book-slot">
+      <div class="container">
+        <div class="section-intro">
+          <h2 class="section-heading">Book an Appointment</h2>
+          <p class="section-desc">Schedule your visit with Dr. Prabhat Chandra. Consultation fee of ₹100 is paid directly at the clinic.</p>
+        </div>
+
+        <div class="booking-engine-grid">
+          <!-- Clinic Details Paper -->
+          <div class="clinic-profile-paper" id="clinic-hours">
+            <div class="clinic-header-block">
+              <img src="clinic-logo.jpg" alt="The Dental Centre" class="clinic-avatar-sq">
+              <div>
+                <h3 style="font-size: 1.25rem; font-weight: 700;">The Dental Centre</h3>
+                <p style="color: var(--text-secondary); font-size: 0.88rem;">Dr. Prabhat Chandra, BDS, FICD</p>
+              </div>
+            </div>
+
+            <div class="info-row">
+              <i class="fa-solid fa-location-dot"></i>
+              <div style="flex: 1;">
+                <strong>Clinic Address</strong>
+                <p class="address-interactive-link">
+                  Pillar No. 60, Haque Market, Near Mi Store, Opp. Hanuman Mandir, Samanpura, Raja Bazar, Patna, Bihar 800014
+                </p>
+                <div class="map-preview-wrap">
+                  <iframe 
+                    src="https://maps.google.com/maps?q=25.6045,85.0935+(The+Dental+Centre+-+Dr.+Prabhat+Chandra)&hl=en&z=17&output=embed" 
+                    width="100%" 
+                    height="200" 
+                    style="border:0; border-radius: 8px;" 
+                    allowfullscreen="" 
+                    loading="lazy" 
+                    referrerpolicy="no-referrer-when-downgrade"
+                    title="The Dental Centre Location on Google Maps">
+                  </iframe>
+                </div>
+              </div>
+            </div>
+
+            <div class="info-row">
+              <i class="fa-solid fa-clock"></i>
+              <div>
+                <strong>Clinic Hours (Mon &ndash; Sat)</strong>
+                <p>
+                  Morning: 10:00 AM &ndash; 3:00 PM<br>
+                  Evening: 6:00 PM &ndash; 9:00 PM<br>
+                  <span style="color: #b91c1c; font-weight: 500;">Sunday: Closed</span>
+                </p>
+              </div>
+            </div>
+
+            <div class="info-row">
+              <i class="fa-solid fa-indian-rupee-sign"></i>
+              <div>
+                <strong>Consultation Fee</strong>
+                <p style="color: var(--accent-emerald); font-weight: 600;">₹100 (Payable at clinic desk)</p>
+              </div>
+            </div>
+
+            <div class="info-row">
+              <i class="fa-solid fa-person-walking"></i>
+              <div>
+                <strong>Walk-In Policy</strong>
+                <p>Walk-ins are accommodated based on daily token sequence.</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Booking Form -->
+          <div class="booking-form-paper">
+            <h3 class="form-header-title">Reserve a Visit Token</h3>
+            <p class="form-header-sub">Submit your details to receive an appointment confirmation. No advance payment required.</p>
+
+            <div class="confirmation-card" id="booking-ticket"></div>
+
+            <form id="appointment-booking-form">
+              <div class="form-grid-2">
+                <div class="input-field-group">
+                  <label for="patient-name">Patient Full Name</label>
+                  <input type="text" id="patient-name" class="native-input" placeholder="e.g. Ramesh Kumar" required>
+                </div>
+                <div class="input-field-group">
+                  <label for="patient-phone">Mobile Phone Number</label>
+                  <input type="tel" id="patient-phone" class="native-input" placeholder="+91 98765 43210" required>
+                </div>
+              </div>
+
+              <div class="input-field-group">
+                <label for="patient-service">Reason for Visit / Procedure</label>
+                <select id="patient-service" class="native-input" required>
+                  <option value="General Dental Consultation (₹100)">General Dental Consultation (₹100)</option>
+                  <option value="Root Canal Treatment">Root Canal Treatment (RCT)</option>
+                  <option value="Teeth Cleaning Procedure">Teeth Cleaning &amp; Scaling</option>
+                  <option value="Teeth Whitening Procedure">Teeth Whitening</option>
+                  <option value="Dental Fillings">Dental Fillings</option>
+                  <option value="Treatment of Toothache / Cavities">Toothache / Cavities Relief</option>
+                  <option value="Treatment of Bleeding Gums">Bleeding Gums Care</option>
+                  <option value="Tooth Extraction Procedure">Tooth Extraction</option>
+                  <option value="Treatment of Wisdom Teeth">Wisdom Tooth Care</option>
+                  <option value="Treatment of Sensitive Teeth">Sensitive Teeth Therapy</option>
+                </select>
+              </div>
+
+              <div class="form-grid-2">
+                <div class="input-field-group">
+                  <label for="patient-date">Preferred Date (Mon &ndash; Sat)</label>
+                  <input type="date" id="patient-date" class="native-input" required>
+                </div>
+                <div class="input-field-group">
+                  <label for="patient-time">Preferred Time Window</label>
+                  <select id="patient-time" class="native-input" required>
+                    <optgroup label="Morning Shift (10:00 AM – 3:00 PM)">
+                      <option value="10:00 AM - 10:30 AM">10:00 AM - 10:30 AM</option>
+                      <option value="10:30 AM - 11:00 AM">10:30 AM - 11:00 AM</option>
+                      <option value="11:00 AM - 11:30 AM">11:00 AM - 11:30 AM</option>
+                      <option value="11:30 AM - 12:00 PM">11:30 AM - 12:00 PM</option>
+                      <option value="12:00 PM - 12:30 PM">12:00 PM - 12:30 PM</option>
+                      <option value="12:30 PM - 01:00 PM">12:30 PM - 01:00 PM</option>
+                      <option value="01:00 PM - 01:30 PM">01:00 PM - 01:30 PM</option>
+                      <option value="01:30 PM - 02:00 PM">01:30 PM - 02:00 PM</option>
+                      <option value="02:00 PM - 02:30 PM">02:00 PM - 02:30 PM</option>
+                      <option value="02:30 PM - 03:00 PM">02:30 PM - 03:00 PM</option>
+                    </optgroup>
+                    <optgroup label="Evening Shift (6:00 PM – 9:00 PM)">
+                      <option value="06:00 PM - 06:30 PM">06:00 PM - 06:30 PM</option>
+                      <option value="06:30 PM - 07:00 PM">06:30 PM - 07:00 PM</option>
+                      <option value="07:00 PM - 07:30 PM">07:00 PM - 07:30 PM</option>
+                      <option value="07:30 PM - 08:00 PM">07:30 PM - 08:00 PM</option>
+                      <option value="08:00 PM - 08:30 PM">08:00 PM - 08:30 PM</option>
+                      <option value="08:30 PM - 09:00 PM">08:30 PM - 09:00 PM</option>
+                    </optgroup>
+                  </select>
+                </div>
+              </div>
+
+              <button type="submit" class="btn-primary" style="width: 100%; justify-content: center; font-size: 0.95rem; margin-top: 8px;">
+                Generate Appointment Token
+              </button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Treatment Detail Modal -->
+  <div class="treatment-modal-overlay" id="treatment-modal-overlay" onclick="handleTreatmentModalOverlayClick(event)">
+    <div class="treatment-modal-card">
+      <button type="button" class="treatment-modal-close" onclick="closeTreatmentModal()" aria-label="Close modal">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+
+      <div class="treatment-modal-media">
+        <img id="treatment-modal-img" src="treatment-root-canal.jpg" alt="Clinical Procedure Picture">
+        <div class="treatment-modal-badge" id="treatment-modal-badge">
+          Clinical Procedure
+        </div>
+      </div>
+
+      <div class="treatment-modal-content">
+        <h3 class="treatment-modal-title" id="treatment-modal-title">Root Canal Treatment (RCT)</h3>
+        <p class="treatment-modal-lead" id="treatment-modal-desc">
+          Root Canal Treatment removes infected pulp tissue from inside the root canals to preserve the natural biological tooth and alleviate pain.
+        </p>
+
+        <div class="treatment-modal-facts">
+          <div class="treatment-fact-box">
+            <span class="fact-label">FEES</span>
+            <strong class="fact-value" style="color: var(--accent-emerald);">₹ xxxx</strong>
+          </div>
+          <div class="treatment-fact-box">
+            <span class="fact-label">PRACTITIONER</span>
+            <strong class="fact-value">Dr. Prabhat Chandra (29 Yrs)</strong>
+          </div>
+          <div class="treatment-fact-box">
+            <span class="fact-label">ESTIMATED DURATION</span>
+            <strong class="fact-value" id="treatment-modal-time">30 &ndash; 45 Minutes</strong>
+          </div>
+          <div class="treatment-fact-box">
+            <span class="fact-label">FACILITY</span>
+            <strong class="fact-value">The Dental Centre, Patna</strong>
+          </div>
+        </div>
+
+        <div class="treatment-modal-steps" id="treatment-modal-steps">
+          <!-- Injected via app.js -->
+        </div>
+
+        <div class="treatment-modal-actions">
+          <button type="button" class="btn-primary" id="treatment-modal-book-btn" onclick="bookThisTreatment()">
+            Book Consultation for This Procedure
+          </button>
+          <button type="button" class="btn-secondary" onclick="closeTreatmentModal()">
+            Close
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container footer-content">
+      <div class="footer-brand">
+        <strong>The Dental Centre</strong> &middot; Dr. Prabhat Chandra, BDS, FICD
+      </div>
+      <p class="footer-addr">
+        Pillar No. 60, Haque Market, Near Mi Store, Opp. Hanuman Mandir, Samanpura, Raja Bazar, Patna &ndash; 800014 &middot; Member, Indian Dental Association
+      </p>
+      <div class="footer-links">
+        <a href="#doctor">Top</a>
+        <a href="#services">Treatments</a>
+        <a href="#book-slot">Book Visit</a>
+        <a href="doctor/index.html">Doctor Console</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+  <script src="three.min.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

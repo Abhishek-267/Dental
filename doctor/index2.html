@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>The Dental Centre · Doctor Clinic Console</title>
+  <meta name="description" content="Doctor Control & Schedule Dispatcher for Dr. Prabhat Chandra, BDS, FICD at The Dental Centre, Patna.">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="doctor.css">
+  <style>
+    /* Direct refined styling overrides adhering to Impeccable taste standards */
+    :root {
+      --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    }
+    body {
+      font-family: var(--font-sans);
+    }
+    .badge-doctor {
+      background: #ecfdf5;
+      color: #065f46;
+      border: 1px solid #a7f3d0;
+      font-size: 0.72rem;
+      font-weight: 600;
+      padding: 2px 8px;
+      border-radius: 9999px;
+      margin-left: 8px;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+    .panel-card {
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 12px;
+      padding: 28px;
+      margin-bottom: 24px;
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.05);
+    }
+    .panel-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 20px;
+    }
+    .panel-title {
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: #0f172a;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .panel-sub {
+      font-size: 0.88rem;
+      color: #475569;
+      margin-top: 4px;
+    }
+
+    .choice-title {
+      font-weight: 700;
+      font-size: 1rem;
+      color: #0f172a;
+      margin: 8px 0 4px;
+    }
+    .choice-desc {
+      font-size: 0.82rem;
+      color: #64748b;
+      line-height: 1.45;
+    }
+    .stat-card {
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 10px;
+      padding: 18px 20px;
+      box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+    }
+    .doc-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 9px 18px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      border-radius: 8px;
+      border: 1px solid transparent;
+      cursor: pointer;
+      text-decoration: none;
+      white-space: nowrap;
+      transition: all 0.15s ease;
+    }
+    .doc-btn-sm {
+      padding: 6px 12px;
+      font-size: 0.8rem;
+      gap: 6px;
+    }
+    .doc-btn-primary {
+      background: #0f172a;
+      color: #ffffff !important;
+      border-color: #0f172a;
+    }
+    .doc-btn-primary:hover {
+      background: #0284c7;
+      border-color: #0284c7;
+    }
+    .doc-btn-primary i {
+      color: #ffffff !important;
+    }
+    .doc-btn-outline {
+      background: #ffffff;
+      border-color: #cbd5e1;
+      color: #0f172a !important;
+    }
+    .doc-btn-outline:hover {
+      background: #0f172a;
+      color: #ffffff !important;
+      border-color: #0f172a;
+    }
+    .doc-btn-outline:hover i {
+      color: #ffffff !important;
+    }
+    .doc-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.88rem;
+    }
+    .doc-table th {
+      background: #f8fafc;
+      padding: 12px 16px;
+      text-align: left;
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: #64748b;
+      letter-spacing: 0.04em;
+      border-bottom: 1px solid #e2e8f0;
+    }
+    .doc-table td {
+      padding: 14px 16px;
+      border-bottom: 1px solid #f1f5f9;
+      color: #334155;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top Header Navigation -->
+  <header class="doc-nav">
+    <div class="doc-container nav-flex">
+      <div class="doc-brand">
+        <img src="../clinic-logo.jpg" alt="Clinic Logo" class="brand-avatar">
+        <div>
+          <div class="brand-name">
+            The Dental Centre 
+            <span class="badge-doctor"><i class="fa-solid fa-user-doctor"></i> DOCTOR PORTAL</span>
+          </div>
+          <div class="brand-doctor">Dr. Prabhat Chandra, BDS, FICD · Clinical Practice Management</div>
+        </div>
+      </div>
+
+      <div class="nav-links">
+        <a href="../index.html" class="doc-btn doc-btn-outline" target="_blank" title="View Patient Website">
+          <i class="fa-solid fa-arrow-up-right-from-square"></i> Open Patient Website
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main class="doc-container main-content">
+
+    <!-- Doctor Live Availability Control -->
+    <section class="panel-card availability-panel">
+      <div class="panel-header">
+        <div>
+          <h2 class="panel-title">
+            <i class="fa-solid fa-circle-dot" style="color: var(--accent-emerald);"></i>
+            Doctor Availability &amp; Live Notice
+          </h2>
+          <p class="panel-sub">
+            Update your real-time consultation status. Any update reflects immediately on the patient website banner.
+          </p>
+        </div>
+        <div id="current-status-pill" class="status-pill status-available">
+          <span class="status-indicator"></span>
+          <span id="current-status-label">Available Today</span>
+        </div>
+      </div>
+
+      <div class="status-action-grid">
+        <!-- 1. Available -->
+        <button type="button" class="status-choice-card active" id="btn-status-available" onclick="setDoctorStatus('available')">
+          <div class="choice-icon text-emerald"><i class="fa-solid fa-circle-check"></i></div>
+          <div class="choice-title">Available Today</div>
+          <div class="choice-desc">Standard clinic hours: Mon – Sat (10:00 AM – 3:00 PM &middot; 6:00 PM – 9:00 PM)</div>
+        </button>
+
+        <!-- 2. Specific Custom Time -->
+        <button type="button" class="status-choice-card" id="btn-status-custom" onclick="openCustomTimeModal()">
+          <div class="choice-icon text-amber"><i class="fa-solid fa-clock"></i></div>
+          <div class="choice-title">Set Specific Hours</div>
+          <div class="choice-desc">Set custom consultation hours for today (e.g. 11:30 AM – 2:30 PM)</div>
+        </button>
+
+        <!-- 3. Not Available -->
+        <button type="button" class="status-choice-card" id="btn-status-unavailable" onclick="openUnavailableModal()">
+          <div class="choice-icon text-rose"><i class="fa-solid fa-circle-xmark"></i></div>
+          <div class="choice-title">Mark Unavailable</div>
+          <div class="choice-desc">Displays an urgent notice to patients that clinic consultation is closed today</div>
+        </button>
+      </div>
+
+      <div id="availability-preview-box" class="availability-preview-box">
+        <i class="fa-solid fa-circle-info"></i>
+        <span id="availability-preview-text">Patients currently see: <strong>"Open Mon – Sat: 10:00 AM – 3:00 PM | 6:00 PM – 9:00 PM"</strong></span>
+      </div>
+    </section>
+
+    <!-- Appointment & Revenue Metrics -->
+    <section class="stats-row">
+      <div class="stat-card">
+        <div class="stat-num text-cyan" id="stat-total">0</div>
+        <div class="stat-label">Total Appointments</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num text-amber" id="stat-pending">0</div>
+        <div class="stat-label">Scheduled / In Queue</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num text-emerald" id="stat-completed">0</div>
+        <div class="stat-label">Completed Consultations</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num text-purple" id="stat-fee">₹ 0</div>
+        <div class="stat-label">Clinic Revenue (₹100/visit)</div>
+      </div>
+    </section>
+
+    <!-- Appointment Dispatcher & Schedule Table -->
+    <section class="panel-card">
+      <div class="panel-header" style="flex-wrap: wrap; gap: 14px;">
+        <div>
+          <h2 class="panel-title">
+            <i class="fa-solid fa-calendar-check" style="color: var(--accent-cyan);"></i>
+            Patient Appointment Dispatcher &amp; Queue
+          </h2>
+          <p class="panel-sub">Manage tokens, adjust patient queue, and reschedule dates &amp; consultation slots.</p>
+        </div>
+
+        <div class="table-controls">
+          <div class="search-wrap">
+            <i class="fa-solid fa-magnifying-glass"></i>
+            <input type="text" id="appt-search" placeholder="Search patient, phone, or token..." oninput="handleApptSearch(this.value)">
+          </div>
+          <button type="button" class="doc-btn doc-btn-outline" onclick="addSampleWalkinAppointment()">
+            <i class="fa-solid fa-plus"></i> Add Walk-In Patient
+          </button>
+        </div>
+      </div>
+
+      <!-- Filter Tabs -->
+      <div class="filter-tabs-bar">
+        <button type="button" class="filter-tab active" data-filter="all" onclick="filterAppointments('all')">All (<span id="count-all">0</span>)</button>
+        <button type="button" class="filter-tab" data-filter="scheduled" onclick="filterAppointments('scheduled')">Scheduled (<span id="count-scheduled">0</span>)</button>
+        <button type="button" class="filter-tab" data-filter="rescheduled" onclick="filterAppointments('rescheduled')">Rescheduled (<span id="count-rescheduled">0</span>)</button>
+        <button type="button" class="filter-tab" data-filter="completed" onclick="filterAppointments('completed')">Completed (<span id="count-completed">0</span>)</button>
+        <button type="button" class="filter-tab" data-filter="cancelled" onclick="filterAppointments('cancelled')">Cancelled (<span id="count-cancelled">0</span>)</button>
+      </div>
+
+      <!-- Table -->
+      <div class="table-container">
+        <table class="doc-table">
+          <thead>
+            <tr>
+              <th>TOKEN / ID</th>
+              <th>PATIENT NAME &amp; PHONE</th>
+              <th>PROCEDURE</th>
+              <th>DATE &amp; TIME SLOT</th>
+              <th>STATUS</th>
+              <th>ACTIONS</th>
+            </tr>
+          </thead>
+          <tbody id="appointment-table-body">
+            <!-- Populated via doctor.js -->
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Modal: Reschedule Appointment -->
+  <div class="doc-modal-overlay" id="reschedule-modal">
+    <div class="doc-modal-card">
+      <div class="modal-header">
+        <h3><i class="fa-solid fa-calendar-days text-cyan"></i> Reschedule Patient Appointment</h3>
+        <button type="button" class="modal-close" onclick="closeRescheduleModal()">&times;</button>
+      </div>
+      <div class="modal-body">
+        <p id="reschedule-patient-info" style="color: var(--text-secondary); margin-bottom: 18px; font-size: 0.92rem;"></p>
+        
+        <form id="reschedule-form" onsubmit="saveReschedule(event)">
+          <input type="hidden" id="reschedule-token-id">
+
+          <div class="form-group">
+            <label for="new-appt-date">NEW APPOINTMENT DATE *</label>
+            <input type="date" id="new-appt-date" class="doc-input" required>
+          </div>
+
+          <div class="form-group">
+            <label for="new-appt-time">TIME SLOT *</label>
+            <select id="new-appt-time" class="doc-input" required>
+              <optgroup label="Morning Shift (10:00 AM – 3:00 PM)">
+                <option value="10:00 AM - 10:30 AM">10:00 AM - 10:30 AM</option>
+                <option value="10:30 AM - 11:00 AM">10:30 AM - 11:00 AM</option>
+                <option value="11:00 AM - 11:30 AM">11:00 AM - 11:30 AM</option>
+                <option value="11:30 AM - 12:00 PM">11:30 AM - 12:00 PM</option>
+                <option value="12:00 PM - 12:30 PM">12:00 PM - 12:30 PM</option>
+                <option value="12:30 PM - 01:00 PM">12:30 PM - 01:00 PM</option>
+                <option value="01:00 PM - 01:30 PM">01:00 PM - 01:30 PM</option>
+                <option value="01:30 PM - 02:00 PM">01:30 PM - 02:00 PM</option>
+                <option value="02:00 PM - 02:30 PM">02:00 PM - 02:30 PM</option>
+                <option value="02:30 PM - 03:00 PM">02:30 PM - 03:00 PM</option>
+              </optgroup>
+              <optgroup label="Evening Shift (6:00 PM – 9:00 PM)">
+                <option value="06:00 PM - 06:30 PM">06:00 PM - 06:30 PM</option>
+                <option value="06:30 PM - 07:00 PM">06:30 PM - 07:00 PM</option>
+                <option value="07:00 PM - 07:30 PM">07:00 PM - 07:30 PM</option>
+                <option value="07:30 PM - 08:00 PM">07:30 PM - 08:00 PM</option>
+                <option value="08:00 PM - 08:30 PM">08:00 PM - 08:30 PM</option>
+                <option value="08:30 PM - 09:00 PM">08:30 PM - 09:00 PM</option>
+              </optgroup>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="reschedule-note">NOTE FOR PATIENT (OPTIONAL)</label>
+            <input type="text" id="reschedule-note" class="doc-input" placeholder="e.g. Adjusted due to clinical surgery">
+          </div>
+
+          <div class="modal-actions">
+            <button type="submit" class="doc-btn doc-btn-primary">
+              <i class="fa-solid fa-floppy-disk"></i> Confirm &amp; Save Schedule
+            </button>
+            <button type="button" class="doc-btn doc-btn-outline" onclick="closeRescheduleModal()">
+              Cancel
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal: Custom Specific Doctor Time Today -->
+  <div class="doc-modal-overlay" id="custom-time-modal">
+    <div class="doc-modal-card">
+      <div class="modal-header">
+        <h3><i class="fa-solid fa-clock text-amber"></i> Set Doctor Specific Timing for Today</h3>
+        <button type="button" class="modal-close" onclick="closeCustomTimeModal()">&times;</button>
+      </div>
+      <div class="modal-body">
+        <p style="color: var(--text-secondary); margin-bottom: 18px; font-size: 0.9rem;">
+          Specify the consultation window you are available today. Patients will see this immediately in the header banner.
+        </p>
+
+        <form onsubmit="saveCustomTime(event)">
+          <div class="form-group">
+            <label for="custom-time-range">SPECIFIC TIME WINDOW TODAY *</label>
+            <input type="text" id="custom-time-range" class="doc-input" placeholder="e.g. 11:30 AM – 02:30 PM" required>
+          </div>
+
+          <div class="form-group">
+            <label for="custom-time-note">EXPLANATORY NOTE FOR PATIENTS</label>
+            <input type="text" id="custom-time-note" class="doc-input" placeholder="e.g. Clinic opens slightly delayed today due to morning surgical procedure.">
+          </div>
+
+          <div class="modal-actions">
+            <button type="submit" class="doc-btn doc-btn-primary">
+              <i class="fa-solid fa-check"></i> Broadcast Timing
+            </button>
+            <button type="button" class="doc-btn doc-btn-outline" onclick="closeCustomTimeModal()">
+              Cancel
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal: Set Doctor Unavailable Today -->
+  <div class="doc-modal-overlay" id="unavailable-modal">
+    <div class="doc-modal-card">
+      <div class="modal-header">
+        <h3><i class="fa-solid fa-circle-xmark text-rose"></i> Confirm Doctor Not Available</h3>
+        <button type="button" class="modal-close" onclick="closeUnavailableModal()">&times;</button>
+      </div>
+      <div class="modal-body">
+        <p style="color: var(--text-secondary); margin-bottom: 18px; font-size: 0.9rem;">
+          This will display a prominent notice on the patient website that Dr. Prabhat Chandra is <strong>not available today</strong>.
+        </p>
+
+        <form onsubmit="saveUnavailable(event)">
+          <div class="form-group">
+            <label for="unavailable-reason">REASON / MESSAGE FOR PATIENTS</label>
+            <textarea id="unavailable-reason" class="doc-input" rows="3" placeholder="e.g. Dr. Prabhat Chandra is attending an IDA Dental Conference today. The clinic will reopen tomorrow at 10:30 AM."></textarea>
+          </div>
+
+          <div class="modal-actions">
+            <button type="submit" class="doc-btn" style="background: #dc2626; color: #fff;">
+              <i class="fa-solid fa-triangle-exclamation"></i> Broadcast: Not Available
+            </button>
+            <button type="button" class="doc-btn doc-btn-outline" onclick="closeUnavailableModal()">
+              Cancel
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="doctor.js"></script>
+</body>
+</html>
+

@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Clinic Reception QR Scanner Standee | The Dental Centre</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    :root {
+      --bg: #0b101b;
+      --card-bg: #ffffff;
+      --primary: #0284c7;
+      --dark: #0f172a;
+      --text: #1e293b;
+      --muted: #64748b;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+    }
+
+    .toolbar {
+      display: flex;
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 12px 22px;
+      background: #0284c7;
+      color: #fff;
+      font-size: 0.95rem;
+      font-weight: 600;
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      border-radius: 9999px;
+      cursor: pointer;
+      text-decoration: none;
+      transition: all 0.2s ease;
+      box-shadow: 0 4px 14px rgba(2, 132, 199, 0.35);
+    }
+
+    .btn:hover {
+      background: #0369a1;
+      transform: translateY(-1px);
+    }
+
+    .btn-secondary {
+      background: rgba(255, 255, 255, 0.08);
+      color: #e2e8f0;
+      box-shadow: none;
+    }
+
+    .btn-secondary:hover {
+      background: rgba(255, 255, 255, 0.16);
+      color: #ffffff;
+    }
+
+    /* Standee Physical Poster Card */
+    .standee-poster {
+      background: #ffffff;
+      width: 100%;
+      max-width: 440px;
+      border-radius: 28px;
+      padding: 36px 32px;
+      box-shadow: 0 25px 60px -15px rgba(0, 0, 0, 0.5), 0 0 0 1px rgba(255, 255, 255, 0.1);
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .standee-poster::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 8px;
+      background: linear-gradient(90deg, #0284c7, #38bdf8, #059669);
+    }
+
+    .clinic-logo {
+      width: 76px;
+      height: 76px;
+      border-radius: 18px;
+      object-fit: cover;
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.12);
+      border: 3px solid #f8fafc;
+      margin-bottom: 12px;
+    }
+
+    .clinic-title {
+      font-size: 1.55rem;
+      font-weight: 800;
+      color: #0f172a;
+      letter-spacing: -0.02em;
+    }
+
+    .doctor-name {
+      font-size: 1rem;
+      font-weight: 700;
+      color: #0284c7;
+      margin-top: 2px;
+    }
+
+    .clinic-sub {
+      font-size: 0.85rem;
+      color: #64748b;
+      margin-top: 4px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    .qr-frame-box {
+      background: #f8fafc;
+      border: 2px dashed #cbd5e1;
+      border-radius: 24px;
+      padding: 24px 20px;
+      margin: 24px 0 20px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      position: relative;
+    }
+
+    .qr-image {
+      width: 230px;
+      height: 230px;
+      border-radius: 16px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+      background: #ffffff;
+      padding: 8px;
+      display: block;
+    }
+
+    .scan-pill {
+      margin-top: 14px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: #0f172a;
+      color: #ffffff;
+      padding: 6px 16px;
+      border-radius: 9999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+    }
+
+    .instructions-block {
+      margin-top: 4px;
+    }
+
+    .instructions-block h4 {
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: #0f172a;
+      margin-bottom: 4px;
+    }
+
+    .instructions-block p {
+      font-size: 0.85rem;
+      color: #64748b;
+      line-height: 1.4;
+    }
+
+    .badges-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-top: 18px;
+      margin-top: 18px;
+      border-top: 1px solid #f1f5f9;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: #334155;
+    }
+
+    .fee-highlight {
+      color: #059669;
+      background: #ecfdf5;
+      padding: 3px 8px;
+      border-radius: 6px;
+    }
+
+    /* Print View: Fits standard A4 or desktop acrylic standee perfectly */
+    @media print {
+      body {
+        background: #ffffff !important;
+        padding: 0 !important;
+        margin: 0 !important;
+      }
+      .toolbar {
+        display: none !important;
+      }
+      .standee-poster {
+        max-width: 100% !important;
+        box-shadow: none !important;
+        border: 2px solid #0f172a !important;
+        border-radius: 20px !important;
+        padding: 40px !important;
+        margin: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="toolbar">
+    <button type="button" class="btn" onclick="window.print()">
+      <i class="fa-solid fa-print"></i> Print Reception Standee
+    </button>
+    <a href="index.html#book-slot" target="_blank" class="btn btn-secondary">
+      <i class="fa-solid fa-arrow-up-right-from-square"></i> Test Redirect Link
+    </a>
+  </div>
+
+  <div class="standee-poster" id="standee-poster">
+    <img src="clinic-logo.jpg" alt="The Dental Centre Logo" class="clinic-logo">
+    <h1 class="clinic-title">The Dental Centre</h1>
+    <div class="doctor-name">Dr. Prabhat Chandra, BDS, FICD</div>
+    <div class="clinic-sub">
+      <i class="fa-solid fa-location-dot" style="color: #ef4444;"></i>
+      pillar no 60, Haque market, near Mi store, opp. Hanuman Mandir, Samanpura, Raja Bazar, Indrapuri, Patna - 800014
+    </div>
+
+    <div class="qr-frame-box">
+      <img id="scanner-qr" class="qr-image" src="" alt="Scan QR Code to Book Consultation Token">
+      <div class="scan-pill">
+        <i class="fa-solid fa-camera"></i> SCAN WITH ANY PHONE CAMERA
+      </div>
+    </div>
+
+    <div class="instructions-block">
+      <h4>SCAN TO BOOK APPOINTMENT</h4>
+      <p>Opens clinic booking page immediately to generate your clinic visit token.</p>
+    </div>
+
+    <div class="badges-row">
+      <span><i class="fa-solid fa-clock"></i> 10:00–15:00 & 18:00–21:00</span>
+      <span class="fee-highlight">Consultation Fee: ₹100</span>
+    </div>
+  </div>
+
+  <script>
+    function getBookingTargetUrl() {
+      if (window.location.protocol.startsWith('http')) {
+        const origin = window.location.origin;
+        const path = window.location.pathname.replace(/\/scanner\/?.*$/i, '');
+        return `${origin}${path}/index.html#book-slot`;
+      }
+      return window.location.href.replace(/\/scanner\/index\.html.*$/i, '/index.html#book-slot');
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      const qrEl = document.getElementById('scanner-qr');
+      const targetUrl = getBookingTargetUrl();
+      if (qrEl) {
+        qrEl.src = `https://api.qrserver.com/v1/create-qr-code/?size=350x350&margin=10&data=${encodeURIComponent(targetUrl)}`;
+      }
+    });
+  </script>
+</body>
+</html>
